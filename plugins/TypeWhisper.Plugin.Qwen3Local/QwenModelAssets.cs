@@ -35,6 +35,16 @@ internal sealed class QwenModelAssets(HttpClient http, QwenAssetSource source, F
         new("tokenizer/merges.txt", "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5", 1671853),
         new("tokenizer/vocab.json", "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910", 2776833),
         new("tokenizer/tokenizer_config.json", "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c", 12487));
+
+    // Norsk finjustert 0.6B (NbAiLab bokfink fine-tune, sherpa-onnx INT8 export)
+    internal static readonly QwenAssetSource Model06BNorwegian = QwenAssetSource.FromFiles("Qwen3-ASR 0.6B Norwegian",
+        "https://huggingface.co/olewol/sherpa-onnx-qwen3-asr-0.6b-norwegian-int8/resolve/a44306d83c09d7f63ba876fae7328a203bec49e5",
+        new("conv_frontend.onnx", "6f99f16532247f30f1d2776bbb8eb6edca85e29583d4db3c7709582932b97731", 44148281),
+        new("encoder.int8.onnx", "05f18ba179c706393c2f06214722612c5037c9caf8396a581c0a67fa9fc64732", 182491662),
+        new("decoder.int8.onnx", "288d84f2e6b68a8290c5b2975fd32977e55680b13da8f0971ef2350129716b2f", 755914233),
+        new("tokenizer/merges.txt", "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5", 1671853),
+        new("tokenizer/vocab.json", "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910", 2776833),
+        new("tokenizer/tokenizer_config.json", "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c", 12487));
     // Reson8's Rumble-2-Flash, a fine-tune of Qwen3-ASR 0.6B with a 14-layer decoder, exported by TypeWhisper with the
     // same converter as the 1.7B build. Revision and file hashes are pinned like the 1.7B files.
     internal static readonly QwenAssetSource ModelRumble = QwenAssetSource.FromFiles("Rumble-2-Flash",

@@ -46,15 +46,22 @@ public sealed record PortableCatalogEntry
 
     // A catalog entry may only name a release asset of this repository, as <prefix><tag>/<file>. GitHub answers such a
     // request with a redirect to its own asset storage; that redirect is followed as usual and only has to stay on HTTPS.
-    internal static bool IsReleaseDownload(string? url)
+    // Local build: releases of the fork Olewol/typewhisper-win are accepted as well (the Norwegian Qwen3 package lives there).
+    public const string ForkReleaseDownloadPrefix = "https://github.com/Olewol/typewhisper-win/releases/download/";
+
+    internal static readonly string[] ReleaseDownloadPrefixes = [ReleaseDownloadPrefix, ForkReleaseDownloadPrefix];
+
+    internal static bool IsReleaseDownload(string? url) => ReleaseDownloadPrefixes.Any(prefix => IsReleaseDownloadUnder(url, prefix));
+
+    private static bool IsReleaseDownloadUnder(string? url, string prefix)
     {
-        if (string.IsNullOrEmpty(url) || !url.StartsWith(ReleaseDownloadPrefix, StringComparison.Ordinal) ||
+        if (string.IsNullOrEmpty(url) || !url.StartsWith(prefix, StringComparison.Ordinal) ||
             !Uri.TryCreate(url, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps || !uri.IsDefaultPort ||
             uri.UserInfo.Length > 0 || !string.Equals(uri.Host, "github.com", StringComparison.OrdinalIgnoreCase) ||
             uri.Query.Length > 0 || uri.Fragment.Length > 0 ||
-            !uri.AbsoluteUri.StartsWith(ReleaseDownloadPrefix, StringComparison.Ordinal))
+            !uri.AbsoluteUri.StartsWith(prefix, StringComparison.Ordinal))
             return false;
-        var rest = url[ReleaseDownloadPrefix.Length..].Split('/');
+        var rest = url[prefix.Length..].Split('/');
         return rest.Length == 2 && rest.All(segment => Regex.IsMatch(segment, "^[A-Za-z0-9_+-][A-Za-z0-9._+-]*$") && !segment.Contains(".."));
     }
 
@@ -73,7 +80,7 @@ public sealed class PortablePluginCatalog(HttpClient http, Uri? feed = null)
 {
     // Hosts from 1.3 (plugin API 1.3.0, .NET 11) read plugins-v3.json. plugins-v2.json stays frozen for 1.1 and 1.2
     // hosts, which run on .NET 10 and cannot load packages built for .NET 11.
-    public const string FeedUrl = "https://typewhisper.github.io/typewhisper-win/plugins-v3.json";
+    public const string FeedUrl = "https://raw.githubusercontent.com/Olewol/typewhisper-win/norsk-qwen3/feed/plugins-v3.json";
     public Uri Feed { get; } = feed ?? new(FeedUrl);
     internal static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true, PropertyNamingPolicy = JsonNamingPolicy.CamelCase, WriteIndented = true };
     public async Task<IReadOnlyList<PortableCatalogEntry>> FetchAsync(CancellationToken ct = default)

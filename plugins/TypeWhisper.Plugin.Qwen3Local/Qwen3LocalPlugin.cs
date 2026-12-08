@@ -9,9 +9,10 @@ public sealed class Qwen3LocalPlugin : IPcmTranscriptionEnginePlugin
     internal const string ModelId = "qwen3-asr-0.6b-int8";
     internal const string LargeModelId = "qwen3-asr-1.7b-int8";
     internal const string RumbleModelId = "rumble-2-flash-int8";
+    internal const string NorwegianModelId = "qwen3-asr-0.6b-norwegian-int8";
     private static readonly IReadOnlyDictionary<string, string> Languages = new Dictionary<string, string>
     {
-        ["zh"] = "Chinese", ["en"] = "English", ["yue"] = "Cantonese", ["ar"] = "Arabic", ["de"] = "German",
+        ["nb"] = "Norwegian", ["zh"] = "Chinese", ["en"] = "English", ["yue"] = "Cantonese", ["ar"] = "Arabic", ["de"] = "German",
         ["fr"] = "French", ["es"] = "Spanish", ["pt"] = "Portuguese", ["id"] = "Indonesian", ["it"] = "Italian",
         ["ko"] = "Korean", ["ru"] = "Russian", ["th"] = "Thai", ["vi"] = "Vietnamese", ["ja"] = "Japanese",
         ["tr"] = "Turkish", ["hi"] = "Hindi", ["ms"] = "Malay", ["nl"] = "Dutch", ["sv"] = "Swedish",
@@ -41,6 +42,7 @@ public sealed class Qwen3LocalPlugin : IPcmTranscriptionEnginePlugin
         {
             [ModelId] = new(http, source ?? QwenModelAssets.Model06B, availableBytes),
             [LargeModelId] = new(http, source ?? QwenModelAssets.Model17B, availableBytes),
+            [NorwegianModelId] = new(http, source ?? QwenModelAssets.Model06BNorwegian, availableBytes),
             [RumbleModelId] = new(http, source ?? QwenModelAssets.ModelRumble, availableBytes)
         };
     }
@@ -50,7 +52,7 @@ public sealed class Qwen3LocalPlugin : IPcmTranscriptionEnginePlugin
     /// <inheritdoc />
     public string PluginName => "Qwen3 ASR (Local)";
     /// <inheritdoc />
-    public string PluginVersion => "1.2.3";
+    public string PluginVersion => "1.2.4";
     /// <inheritdoc />
     public string ProviderId => "qwen3-local";
     /// <inheritdoc />

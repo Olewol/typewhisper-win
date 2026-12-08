@@ -13,6 +13,7 @@ public sealed class PluginCatalogDownloadUrlTests
     [Theory]
     [InlineData(Release + "plugin-assemblyai-v1.2.0/com.typewhisper.assemblyai-1.2.0-win-x64.zip")]
     [InlineData(Release + "plugin-sherpa-onnx-v1.3.4/com.typewhisper.sherpa-onnx-1.3.4-win-arm64.zip")]
+    [InlineData("https://github.com/Olewol/typewhisper-win/releases/download/plugin-qwen3-local-v1.2.4/com.typewhisper.qwen3-local-1.2.4-win-x64.zip")]
     public void ReleaseAssetsOfThisRepositoryAreAccepted(string url)
     {
         Assert.True(PortableCatalogEntry.IsReleaseDownload(url));

@@ -405,7 +405,7 @@ public sealed class PortablePluginStoreTests : IDisposable
     {
         var entry = Entry(); _download = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new { plugins = new[] { entry } }));
         var catalog = new PortablePluginCatalog(_http);
-        Assert.Equal("https://typewhisper.github.io/typewhisper-win/plugins-v3.json", catalog.Feed.AbsoluteUri);
+        Assert.Equal("https://raw.githubusercontent.com/Olewol/typewhisper-win/norsk-qwen3/feed/plugins-v3.json", catalog.Feed.AbsoluteUri);
         Assert.Single(await catalog.FetchAsync());
         _download = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new[] { entry, entry }));
         await Assert.ThrowsAsync<InvalidDataException>(() => catalog.FetchAsync());
