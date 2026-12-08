@@ -12,7 +12,7 @@ public sealed class Qwen3LocalPlugin : IPcmTranscriptionEnginePlugin
     internal const string NorwegianModelId = "qwen3-asr-0.6b-norwegian-int8";
     private static readonly IReadOnlyDictionary<string, string> Languages = new Dictionary<string, string>
     {
-        ["nb"] = "Norwegian", ["zh"] = "Chinese", ["en"] = "English", ["yue"] = "Cantonese", ["ar"] = "Arabic", ["de"] = "German",
+        ["nb"] = "Norwegian", ["no"] = "Norwegian", ["zh"] = "Chinese", ["en"] = "English", ["yue"] = "Cantonese", ["ar"] = "Arabic", ["de"] = "German",
         ["fr"] = "French", ["es"] = "Spanish", ["pt"] = "Portuguese", ["id"] = "Indonesian", ["it"] = "Italian",
         ["ko"] = "Korean", ["ru"] = "Russian", ["th"] = "Thai", ["vi"] = "Vietnamese", ["ja"] = "Japanese",
         ["tr"] = "Turkish", ["hi"] = "Hindi", ["ms"] = "Malay", ["nl"] = "Dutch", ["sv"] = "Swedish",
@@ -52,7 +52,7 @@ public sealed class Qwen3LocalPlugin : IPcmTranscriptionEnginePlugin
     /// <inheritdoc />
     public string PluginName => "Qwen3 ASR (Local)";
     /// <inheritdoc />
-    public string PluginVersion => "1.2.4";
+    public string PluginVersion => "1.2.5";
     /// <inheritdoc />
     public string ProviderId => "qwen3-local";
     /// <inheritdoc />

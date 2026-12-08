@@ -399,6 +399,8 @@ public sealed class QwenTests : IDisposable
         var result = await plugin.TranscribePcmAsync(Array.Empty<float>(), null, false, default);
         Assert.Empty(result.Text);
         Assert.Throws<ArgumentException>(() => Qwen3LocalPlugin.NormalizeLanguage("xx"));
+        Assert.Equal("Norwegian", Qwen3LocalPlugin.NormalizeLanguage("nb-NO"));
+        Assert.Equal("Norwegian", Qwen3LocalPlugin.NormalizeLanguage("no"));
     }
 
     [Theory]

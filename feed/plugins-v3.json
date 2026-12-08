@@ -644,7 +644,7 @@
     {
       "id": "com.typewhisper.qwen3-local",
       "name": "Qwen3 ASR (Local)",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "minHostVersion": "1.3.0",
       "author": "Olewol (fork av TypeWhisper)",
       "description": "Offline Qwen3-ASR 0.6B/1.7B på CPU, med norsk finjustert 0.6B-modell (olewol/sherpa-onnx-qwen3-asr-0.6b-norwegian-int8).",
@@ -652,9 +652,9 @@
         "transcription"
       ],
       "locality": "local",
-      "downloadUrl": "https://github.com/Olewol/typewhisper-win/releases/download/plugin-qwen3-local-v1.2.4/com.typewhisper.qwen3-local-1.2.4-win-x64.zip",
-      "sha256": "54fd224570533301fa71b70f4ccd6c5e377bb7f197b010ace9c9b319b2d2ae98",
-      "size": 37716711,
+      "downloadUrl": "https://github.com/Olewol/typewhisper-win/releases/download/plugin-qwen3-local-v1.2.5/com.typewhisper.qwen3-local-1.2.5-win-x64.zip",
+      "sha256": "f266565a30b94e6073dc8dc14196f07a4ccef8de47536b281cf28fd8accb7f65",
+      "size": 37717924,
       "platforms": [
         "windows"
       ],
